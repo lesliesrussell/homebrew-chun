@@ -7,17 +7,16 @@
 class Chun < Formula
   desc "Single-binary toolchain for Chez Scheme: run, test, packages, executables"
   homepage "https://lesliesrussell.github.io/chun/"
-  version "0.1.0"
+  # Source, for macOS. Linux replaces it with the release binary below.
+  url "https://github.com/lesliesrussell/chun/archive/refs/tags/v0.1.0.tar.gz"
+  sha256 "05ebf33bc984a960689873e97bf757219dfed348a9304a4ebd3775c114f7eaae"
   license "Apache-2.0"
 
   on_macos do
-    url "https://github.com/lesliesrussell/chun/archive/refs/tags/v0.1.0.tar.gz"
-    sha256 "05ebf33bc984a960689873e97bf757219dfed348a9304a4ebd3775c114f7eaae"
-
-    depends_on arch: :arm64
     # chun embeds Chez 10.4.1; its build fails loudly on any other version.
     depends_on "chezscheme" => :build
     depends_on "rust" => :build
+    depends_on arch: :arm64
   end
 
   on_linux do

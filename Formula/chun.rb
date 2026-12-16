@@ -11,6 +11,7 @@ class Chun < Formula
   url "https://github.com/lesliesrussell/chun/archive/refs/tags/v0.2.0.tar.gz"
   sha256 "812372f5cc0803dad215a98aa6e3c7d32cba6dad76c9eff5ca5e3064727e6bd8"
   license "Apache-2.0"
+  revision 1
 
   on_macos do
     # chun embeds Chez 10.4.1; its build fails loudly on any other version.
@@ -48,10 +49,14 @@ class Chun < Formula
       bin.install "chun"
       prefix.install "THIRD-PARTY-LICENSES"
     end
+    # The 0.2.0 archives predate the manual.
+    manual = [Pathname("man/chun.1"), Pathname("chun.1")].find(&:file?)
+    man1.install(manual || tap.path/"man/chun.1")
     prefix.install "NOTICE"
   end
 
   test do
+    assert_path_exists man1/"chun.1"
     assert_match "Chez Scheme 10.4.1", shell_output("#{bin}/chun --version")
     system bin/"chun", "init", "demo"
     cd "demo" do

@@ -51,7 +51,11 @@ class Chun < Formula
     end
     # The 0.2.0 archives predate the manual.
     manual = [Pathname("man/chun.1"), Pathname("chun.1")].find(&:file?)
-    man1.install(manual || tap.path/"man/chun.1")
+    unless manual
+      cp tap.path/"man/chun.1", "chun.1"
+      manual = "chun.1"
+    end
+    man1.install manual
     prefix.install "NOTICE"
   end
 

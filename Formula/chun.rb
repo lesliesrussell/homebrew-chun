@@ -8,10 +8,9 @@ class Chun < Formula
   desc "Single-binary toolchain for Chez Scheme: run, test, packages, executables"
   homepage "https://lesliesrussell.github.io/chun/"
   # Source, for macOS. Linux replaces it with the release binary below.
-  url "https://github.com/lesliesrussell/chun/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "812372f5cc0803dad215a98aa6e3c7d32cba6dad76c9eff5ca5e3064727e6bd8"
+  url "https://github.com/lesliesrussell/chun/archive/refs/tags/v0.2.1.tar.gz"
+  sha256 "8a0b7162079b4908544ae296a4407379603f8397e49a741b6e0e22e54293a4df"
   license "Apache-2.0"
-  revision 1
 
   on_macos do
     # chun embeds Chez 10.4.1; its build fails loudly on any other version.
@@ -25,12 +24,12 @@ class Chun < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/lesliesrussell/chun/releases/download/v0.2.0/chun-0.2.0-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "1c788d3c5172b3ebc848eebd5e1dbb19645d5caa68c9b3f130c381ecb192c83e"
+      url "https://github.com/lesliesrussell/chun/releases/download/v0.2.1/chun-0.2.1-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "06cda66e4c8f55afea739459bc782f4f8aead54b297feed77ec17c3a3fae1e97"
     end
     on_arm do
-      url "https://github.com/lesliesrussell/chun/releases/download/v0.2.0/chun-0.2.0-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "914e166ecfcdaf38d6e4d025bff12c224b2b5d3e0169c5a02346caca84488c2f"
+      url "https://github.com/lesliesrussell/chun/releases/download/v0.2.1/chun-0.2.1-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "8b7c3d4de8ff159ceaf4e66088119a86cd6411b293967926233b634bfe6eaa7f"
     end
   end
 
@@ -49,13 +48,7 @@ class Chun < Formula
       bin.install "chun"
       prefix.install "THIRD-PARTY-LICENSES"
     end
-    # The 0.2.0 archives predate the manual.
-    manual = [Pathname("man/chun.1"), Pathname("chun.1")].find(&:file?)
-    unless manual
-      cp tap.path/"man/chun.1", "chun.1"
-      manual = "chun.1"
-    end
-    man1.install manual
+    man1.install OS.mac? ? "man/chun.1" : "chun.1"
     prefix.install "NOTICE"
   end
 

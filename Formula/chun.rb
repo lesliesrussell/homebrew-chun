@@ -8,8 +8,8 @@ class Chun < Formula
   desc "Single-binary toolchain for Chez Scheme: run, test, packages, executables"
   homepage "https://lesliesrussell.github.io/chun/"
   # Source, for macOS. Linux replaces it with the release binary below.
-  url "https://github.com/lesliesrussell/chun/archive/refs/tags/v0.2.1.tar.gz"
-  sha256 "8a0b7162079b4908544ae296a4407379603f8397e49a741b6e0e22e54293a4df"
+  url "https://github.com/lesliesrussell/chun/archive/refs/tags/v0.2.2.tar.gz"
+  sha256 "f564275ec799bdac19f93591c35a585f21d2d186c4d330e6ef0d8834bbaf6e3a"
   license "Apache-2.0"
 
   on_macos do
@@ -24,12 +24,12 @@ class Chun < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/lesliesrussell/chun/releases/download/v0.2.1/chun-0.2.1-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "06cda66e4c8f55afea739459bc782f4f8aead54b297feed77ec17c3a3fae1e97"
+      url "https://github.com/lesliesrussell/chun/releases/download/v0.2.2/chun-0.2.2-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "4974d0650e7fa9c818f7c38d0ecbbbe035a79b9b5ca2f64d42b2b310a883a2d7"
     end
     on_arm do
-      url "https://github.com/lesliesrussell/chun/releases/download/v0.2.1/chun-0.2.1-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "8b7c3d4de8ff159ceaf4e66088119a86cd6411b293967926233b634bfe6eaa7f"
+      url "https://github.com/lesliesrussell/chun/releases/download/v0.2.2/chun-0.2.2-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "e8505356c9412802946d663ffbc9b246d234aece0598ed2b5477a741355ab194"
     end
   end
 
